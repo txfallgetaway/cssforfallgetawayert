@@ -1,0 +1,159 @@
+/*
+  ========================================
+  FALL GETAWAY Event Style Sheet (Override Version)
+  ========================================
+  Added !important tags to force these styles 
+  over the default Event Registration Tool theme.
+*/
+
+:root {
+  /* Colors */
+  --color-primary-text: #333333;
+  --color-secondary-text: #888888;
+  --color-accent-line: #F5D30F;
+
+  /* Typography */
+  --font-family-sans: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-bold: 800;
+}
+
+*, *::before, *::after {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body {
+  font-family: var(--font-family-sans) !important;
+  font-weight: var(--font-weight-regular) !important;
+  background-color: #FFFFFF !important;
+  color: var(--color-primary-text) !important;
+  line-height: 1.5 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Page and Layout
+   ======================================== */
+.getaway-container {
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+/* Top Text Content Section
+   ======================================== */
+.text-section {
+  width: 100% !important;
+  padding: 80px 10% !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Headline Text Block
+   ======================================== */
+.headline-block {
+  margin-right: 5rem !important;
+  position: relative !important;
+}
+
+.headline {
+  color: var(--color-primary-text) !important;
+  font-weight: var(--font-weight-bold) !important;
+  font-size: 5.5rem !important;
+  line-height: 0.95 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 2.5rem !important;
+}
+
+.headline::after {
+  content: "" !important;
+  display: block !important;
+  width: 320px !important; 
+  height: 8px !important; 
+  background-color: var(--color-accent-line) !important;
+  position: absolute !important;
+  bottom: 1.5rem !important;
+  left: 0 !important;
+}
+
+/* Details Text Block
+   ======================================== */
+.details-block {
+  font-size: 1.2rem !important;
+  color: var(--color-secondary-text) !important;
+  font-weight: var(--font-weight-light) !important;
+  line-height: 1.4 !important;
+  margin-top: 1rem !important;
+}
+
+.details-block span {
+  display: block !important;
+  margin-bottom: 0.3rem !important;
+}
+
+/* Layered Landscape Section
+   ======================================== */
+.landscape-section {
+  width: 100% !important;
+  height: 70vh !important;
+  min-height: 600px !important;
+  position: relative !important;
+  margin-top: -80px !important;
+  z-index: 1 !important;
+  background-image:
+    linear-gradient(to bottom, #FFD0B3 0%, #FFD0B3 15%, transparent 15.1%),
+    linear-gradient(to bottom, transparent 15%, #FF9B9B 15.1%, #FF9B9B 30%, transparent 30.1%),
+    linear-gradient(to bottom, transparent 30%, #E7596B 30.1%, #E7596B 50%, transparent 50.1%),
+    linear-gradient(to bottom, transparent 50%, #B42364 50.1%, #B42364 75%, transparent 75.1%),
+    linear-gradient(to bottom, transparent 75%, #50133A 75.1%, #50133A 90%, transparent 90.1%),
+    linear-gradient(to bottom, transparent 90%, #2B0A1E 90.1%, #2B0A1E 100%) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Landscape Elements (Mock for context)
+   ======================================== */
+.landscape-elements .bird-flock {
+  position: absolute !important;
+  top: 15% !important;
+  left: 20% !important;
+  width: 150px !important;
+  height: auto !important;
+  opacity: 0.8 !important;
+  color: #2B0A1E !important;
+}
+
+.layer-peak-light { color: #FFD0B3 !important; }
+.layer-peak-med { color: #FF9B9B !important; }
+.layer-peak-deep { color: #E7596B !important; }
+.layer-hills { color: #B42364 !important; }
+.layer-forest { color: #2B0A1E !important; }
+
+.landscape-elements .tent {
+  position: absolute !important;
+  bottom: 50px !important;
+  left: 45% !important;
+  width: 60px !important;
+  height: auto !important;
+  color: #50133A !important;
+}
+
+.landscape-elements .tent-light {
+  position: absolute !important;
+  bottom: 55px !important;
+  left: 48% !important;
+  width: 25px !important;
+  height: 25px !important;
+  background-color: #FFF7BA !important;
+  border-radius: 50% !important;
+  filter: blur(8px) !important;
+  opacity: 0.9 !important;
+}
