@@ -1,0 +1,32 @@
+/*
+  ========================================
+  Button Styles (Broad Targeting)
+  ========================================
+*/
+button, 
+input[type="submit"], 
+input[type="button"], 
+.btn, 
+.button,
+a.button {
+  background-color: #F5D30F !important; /* The vibrant yellow accent */
+  color: #333333 !important; /* Charcoal text */
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 12px 24px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* Make the button slightly darker when they hover over it */
+button:hover, 
+input[type="submit"]:hover, 
+input[type="button"]:hover, 
+.btn:hover, 
+.button:hover,
+a.button:hover {
+  background-color: #D4B50A !important; /* Slightly darker yellow */
+  color: #000000 !important;
+}
