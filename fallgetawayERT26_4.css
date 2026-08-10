@@ -1,0 +1,224 @@
+/*
+  ========================================
+  FALL GETAWAY Registration Page Style Sheet
+  ========================================
+  A clean, semantic, and highly commented CSS file to replicate the visual design
+  of image_10.png, which features a semi-transparent form overlay on a detailed
+  vector illustration background.
+
+  The background illustration (from image_9.png) is treated as a single, detailed
+  file and included in comments as a description, with fallback color rules.
+  For production, replace placeholder image path with actual vector asset.
+
+  ========================================
+  1. Define global color and font variables
+  ========================================
+*/
+
+:root {
+  /* Color Palette (derived from analysis of the vector illustration) */
+  --bg-color-peach: #FFD0B3;
+  --bg-color-pink: #FF9B9B;
+  --bg-color-amethyst: #E7596B;
+  --bg-color-purple-deep: #50133A; /* for deepest elements, like trees and foreground */
+  --form-bg-overlay: rgba(255, 255, 255, 0.7); /* semi-transparent white */
+  --text-color-primary: #333333; /* black/charcoal */
+  --text-color-secondary: #888888; /* grey */
+  --button-bg-color: #F5D30F; /* bright yellow-gold */
+  --button-text-color: #FFFFFF; /* bold white text on button */
+
+  /* Typography */
+  --font-family-sans: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-bold: 800; /* Extra bold for headers/buttons */
+}
+
+/*
+  ========================================
+  2. Universal reset and base rules
+  ========================================
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Full page background illustration */
+  /* Fallback: A layered linear gradient approximating the color bands */
+  background-image:
+    /* Layer 1: Highest peach peaks */
+    linear-gradient(to bottom, var(--bg-color-peach) 0%, var(--bg-color-peach) 15%, transparent 15.1%),
+    /* Layer 2: Pink mountains */
+    linear-gradient(to bottom, transparent 15%, var(--bg-color-pink) 15.1%, var(--bg-color-pink) 30%, transparent 30.1%),
+    /* Layer 3: Amethyst hills */
+    linear-gradient(to bottom, transparent 30%, var(--bg-color-amethyst) 30.1%, var(--bg-color-amethyst) 50%, transparent 50.1%),
+    /* Layer 4: Deep foreground / Dark trees */
+    linear-gradient(to bottom, transparent 50%, var(--bg-color-purple-deep) 50.1%, var(--bg-color-purple-deep) 100%);
+
+  /* (Commented out: Production background rule)
+     Replace 'URL_OF_VECTOR_ILLUSTRATION' with the actual path to the detailed illustration file.
+     The fallback gradients are just an approximation.
+  */
+  
+  background-image: url('https://github.com/txfallgetaway/cssforfallgetawayert/blob/e505374b99dd09908f25f448e96bac1ebe45c736/Gemini_Generated_Image_%20(3).png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  
+
+  /*To replicate the framing trees in CSS without an image, you could use large pseudo-elements:
+     body::before { content: ""; position: fixed; left: 0; top: 0; width: 10%; height: 100%; background: var(--bg-color-purple-deep); z-index: -1; }
+     body::after { content: ""; position: fixed; right: 0; top: 0; width: 10%; height: 100%; background: var(--bg-color-purple-deep); z-index: -1; }
+     However, the base image is a complete, detailed illustration.
+  
+
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center form overlay vertically and horizontally */
+  padding: 5vh; /* Ample page padding */
+}
+
+/*
+  ========================================
+  3. The Translucent Form Overlay
+  ========================================
+*/
+
+.registration-form {
+  background-color: var(--form-bg-overlay);
+  width: 90%; /* Center alignment takes care of spacing */
+  max-width: 1100px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 40px; /* Ample inner padding */
+  color: var(--text-color-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Gap between major form blocks */
+  position: relative; /* Contain absolute elements for interactions if needed */
+  z-index: 10;
+}
+
+/*
+  ========================================
+  4. Form Content Styling
+  ========================================
+*/
+
+/* Main headers (e.g., "Spouse") */
+.form-header {
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-bold);
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+/* Container for an individual registration option (pricing/button) */
+.registration-item {
+  display: flex;
+  align-items: center; /* V-center elements like price and description */
+  gap: 30px; /* Gap between left elements and price/button group */
+  flex-wrap: wrap; /* Ensure clean breaking on mobile */
+  justify-content: space-between;
+}
+
+/* Details area: descriptions and dates */
+.item-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allow descriptions to expand */
+}
+
+/* Base descriptions (e.g., "ALL Staff / Interns") */
+.description-text {
+  font-weight: var(--font-weight-light);
+  color: var(--text-color-primary);
+  margin-top: 5px;
+}
+
+/* Dates text (e.g., "by 8/21") */
+.date-text {
+  font-weight: var(--font-weight-light);
+  color: var(--text-color-secondary);
+  font-size: 0.9rem;
+}
+
+/* Pricing and Button group, right-aligned */
+.price-button-group {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto; /* Push whole group to the right */
+}
+
+/* Pricing text (e.g., "$70.00") */
+.price-text {
+  font-weight: var(--font-weight-bold);
+  font-size: 1.5rem;
+  text-align: right;
+  /* (Wait, in image 10, '$70.00' is aligned right with '$90' but not always perfectly.
+     Let's define a clean rule.)
+  */
+  min-width: 120px;
+}
+
+/* Register Button, bold caps with white text on gold */
+.register-button {
+  background-color: var(--button-bg-color);
+  color: var(--button-text-color);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth transition for interactions */
+  position: relative; /* For a detailed hover effect if needed */
+  display: inline-block;
+}
+
+/* Button Hover State */
+.register-button:hover {
+  background-color: #FFC000; /* A slightly richer gold on hover */
+  transform: translateY(-2px); /* Slight lift */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Student-specific descriptive text */
+.student-details {
+  display: block; /* Force block layout for paragraphs */
+  font-weight: var(--font-weight-light);
+  color: var(--text-color-primary);
+  margin-bottom: 15px; /* Spacing between student descriptions */
+}
+
+/* "FOR ..." text in student section */
+.student-subtitle {
+  font-weight: var(--font-weight-regular);
+  color: #555; /* Slightly muted charcoal */
+  display: block;
+  margin-top: 5px;
+  font-size: 1.1rem;
+}
+
+/* Special text regarding waitlist and "FULL" status */
+.waitlist-text {
+  font-style: italic;
+  color: #666;
+  font-size: 0.95rem;
+}
